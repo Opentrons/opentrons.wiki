@@ -33,7 +33,7 @@ p200 = Pipette(channels=1, min_vol=10, max_vol=200)
 p1000 = Pipette(channels=1, min_vol=100, max_vol=1000)
 ```
 ###`Container(type)`
-The `Container` object represents a given pipette used in a protocol.
+The `Container` object represents a given container used in a protocol.
  * `type` predefined container type (see list of supported container types here)
 ```python
 tips = Container('tiprack.p200')
