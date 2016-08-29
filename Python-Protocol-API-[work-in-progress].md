@@ -97,7 +97,7 @@ This command takes the currently activated pipette, and moves the specified amou
  * `start` the well to aspirate liquid from
  * `end` the well to dispense liquid into
 
-The `Container` objects are an ordered dict of wells, named by their row and column. So to access well `C5` of the 96 well plate created above, use `my_plate['C4']`.
+The `Container` objects are an ordered dictionary of wells, named by their row and column. So to access well `C5` of the 96 well plate created above, use `my_plate['C4']`.
 ```python
 with protocol.activate(p200):
     protocol.transfer(start=my_plate['A1'], end=my_plate['A2'], ul=100)
@@ -105,8 +105,8 @@ with protocol.activate(p200):
 ```
 
 ####`protocol.transfer(start, end, ul, start_config, end_config)`
-Transfer commands can take two optional arguments for further setting up the robot's movements. These ordered dicts are applied to the `start` and `end` wells independently, allowing the robot to behave differently for each.
- * `start_config` an ordered dict of optional parameters
+Transfer commands can take two optional arguments for further setting up the robot's movements. These ordered dictionaries are applied to the `start` and `end` wells independently, allowing the robot to behave differently for each.
+ * `start_config` an ordered dictionary of optional parameters
      * `new_tip` option to use an unused clean tip for this transfer
          * default is `true`
      * `blowout` option to push the plunger an extra amount, dispensing any leftover liquids
