@@ -127,5 +127,5 @@ with protocol.activate(p200):
         'blowout' : true,
         'tip-offset' : 5
     }
-    protocol.transfer(start=my_plate['A3'], end=my_plate['A4'], start_config=s_config, end_config=e_config)
+    protocol.transfer(start=my_plate['A3'], end=my_plate['A4'], ul=20, start_config=s_config, end_config=e_config)
 ```
