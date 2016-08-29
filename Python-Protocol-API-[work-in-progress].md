@@ -68,25 +68,25 @@ protocol.add_container(slot='A1', container=tips) # tips is a Container created 
 protocol.add_container(slot='C3', container=trash)
 protocol.add_container(slot='B1', container=my_plate)
 ```
-####`protocol.activate(tool)`
-Takes a given pipette, and assigns all the following commands to it. This allows you to assign groups of commands to different pipettes.
+####`protocol.activate(instrument)` and `.deactivate(instrument=)`
+Takes a given pipette, and assigns all following commands to it. This allows you to assign groups of commands to different pipettes. The `.deactivate()` method is required before activating a different instrument.
 ```python
-protocol.activate(p1000)
+protocol.activate(instrument=p1000)
 # everything here will use the p1000
 protocol.transfer(... )
-protocol.deactivate(p1000)
+protocol.deactivate(instrument=p1000)
 
-protocol.activate(p200)
+protocol.activate(instrument=p200)
 # everything here will use the p200
 protocol.transfer(... )
-protocol.deactivate(p200)
+protocol.deactivate(instrument=p200)
 
 # you can optionally use python's with statement
 # so you don't have to call .deactivate()
-with protocol.activate(p1000):
+with protocol.activate(instrument=p1000):
     # p1000 is used here
     protocol.transfer(... )
-    with protocol.activate(p200):
+    with protocol.activate(instrument=p200):
         # p200 is used here
         protocol.transfer(... )
     # p1000 is used here again
