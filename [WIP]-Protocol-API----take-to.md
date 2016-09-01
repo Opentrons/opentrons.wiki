@@ -46,6 +46,7 @@ To make a transfer call the `take` and `to` methods on the pipette and specify t
 ```python
 p1000.take(tube_rack['C1'], volume=600).to(plate_1['A5'])
 ```
+
 Or
 
 ```python
@@ -148,13 +149,8 @@ def run_protocol():
             rows = list(group)
             last = rows.pop()
             for i, row in rows:
-                p1000.take(
-                    plate_1[row + str(i)],
-                    volume=300
-                ).to(plate_1[row[i + 1] + str(i)])
-            # warning! original json contained the following
-            # which is off pattern
-            # p1000.take(plate_1['E8'], volume=300).to(plate_1['F1'])
-            #
+                p1000
+                    .take(plate_1[row + str(i)], volume=300)
+                    .to(plate_1[row[i + 1] + str(i)])
             p1000.take(plate_1[last + str(i)], volume=300).to(trash['A1'])
 ```
