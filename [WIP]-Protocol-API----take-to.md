@@ -121,10 +121,9 @@ p200 = labware.Pipette(volume=200,
 
 
 def wells(item):
-    wells(item.rows, item.cols)
+    return wells_gen(item.rows, item.cols)
 
-
-def wells(rows, cols):
+def wells_gen(rows, cols):
     for row in rows:
         for col in cols:
             yield string.ascii_uppercase[row] + str(col)
