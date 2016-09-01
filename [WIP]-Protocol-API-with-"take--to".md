@@ -96,29 +96,23 @@ plate_2 = containers.96_pcr_flat('D1')
 plate_3 = labware.96_pcr_flat('D2')
 plate_6 = labware.96_pcr_flat('E2')
 
-p1000 = labware.Pipette(volume=1000,
+p1000 = labware.Pipette(
     trash_container=trash,
-    tip_racks=[p1000_rack, p1000_rack_2],
-    tip_plunge=6, multi_channel=False,
-    distribute_percentage=0.1,
-    up_plunger_speed=500,
-    extra_pull_volume=0,
-    extra_pull_delay=200,
-    points=[(1, 1), (5, 5), (7, 7), (10, 10)],
+    tip_racks=[p1000_rack, p1000_rack2],
+    min_vol=10,
+    max_vol=1000,
     axis="b",
-    down_plunger_speed=300)
+    channels=1
+)
 
-p200 = labware.Pipette(volume=200,
+p1000 = labware.Pipette(
     trash_container=trash,
-    tip_racks=[p200_rack, p200_rack2],
-    tip_plunge=6, multi_channel=True,
-    distribute_percentage=0.1,
-    up_plunger_speed=500,
-    extra_pull_volume=0,
-    extra_pull_delay=200,
-    points=[(1, 1), (5, 5), (7, 7), (10, 10)],
+    tip_racks=[p200_rack, p1000_rack_2],
+    min_vol=10,
+    max_vol=200,
     axis="a",
-    down_plunger_speed=300)
+    channels=1
+)
 
 
 def wells(item):
@@ -163,24 +157,19 @@ from opentrons_sdk import containers, labware
 
 # Deck declarations
 standards = containers.pcr_flat_96('D1')
-p200_rack = labware.tiprack_200ul('B1')
-trash = labware.point('B2')
-trough = labware.trough_12row('C2')
+p200_rack = containers.tiprack_200ul('B1')
+trash = containers.point('B2')
+trough = containers.trough_12row('C2')
 
 # Head declarations
 p200 = labware.Pipette(
-    multi_channel=True,
-    down_plunger_speed=300,
-    extra_pull_delay=200,
-    distribute_percentage=0.1,
-    tip_racks=[p200_rack],
-    volume=200,
-    up_plunger_speed=500,
     trash_container=trash,
-    extra_pull_volume=0,
-    points=[(1, 1), (5, 5), (7, 7), (10, 10)],
-    axis="a",
-    tip_plunge=6)
+    tip_racks=[p200_rack],
+    min_vol=10,
+    max_vol=200,
+    axis="b",
+    channels=1
+)
 
 # Operations
 # Using iterators
