@@ -1,6 +1,6 @@
 ###Python Protocol API
 
-###`Pipette(channels, min_vol, max_vol)`
+###`Pipette(channels, min_vol, max_vol, axis)`
 The `Pipette` object represents a given pipette used in a protocol.
  * `channels` how many tips it can hold (`1` or `8`)
  * `min_vol` the smallest volume this pipette can handle
