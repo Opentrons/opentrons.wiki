@@ -39,7 +39,7 @@ To make a transfer call the `take` and `to` methods on the pipette and specify t
 
 `to(location, volume[, to_config])`:
 
-* `location` location to take from 
+* `location` location to take to 
 * `volume` amount to take
 * `to_config` settings to configure the taking strategy (allows you to optimize for your liquid)
 
