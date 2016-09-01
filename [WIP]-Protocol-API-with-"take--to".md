@@ -157,3 +157,57 @@ def run_protocol():
 
 
 ### Full example #2
+
+```python
+from opentrons_sdk import containers, labware
+
+# Deck declarations
+standards = containers.pcr_flat_96('D1')
+p200_rack = labware.tiprack_200ul('B1')
+trash = labware.point('B2')
+trough = labware.trough_12row('C2')
+
+# Head declarations
+p200 = labware.Pipette(
+    multi_channel=True,
+    down_plunger_speed=300,
+    extra_pull_delay=200,
+    distribute_percentage=0.1,
+    tip_racks=[p200_rack],
+    volume=200,
+    up_plunger_speed=500,
+    trash_container=trash,
+    extra_pull_volume=0,
+    points=[(1, 1), (5, 5), (7, 7), (10, 10)],
+    axis="a",
+    tip_plunge=6)
+
+# Operations
+# Using iterators
+for well in standards:
+    p200.take(trough[0], 180).to(well) # use 0 instead of A1
+
+p200.replace_tip() # in json it is encoded as a group
+for well in standards[:-1]:
+    # note that take() and mix() return a pipette object
+    # which could allow for method calls to be chained
+    # giving additional syntax sugar
+    p200.take(well, 100).mix(3).replace_tip()
+    p200.take(well, 20).to(next(well)).replace_tip()
+# Last well. Don't transfer further. Only Mix.
+p200.take(standards[-1], 100).mix(3)
+
+# ##### OR #####
+# Operations
+# Using index
+for i in range(1, 13):
+    p200.take(trough['A1'], 180).to(standards['A' + str(i)])
+
+p200.replace_tip()
+for i in range(1, 12):
+    p200.take(standards['A1'], 100).mix(3).replace_tip()
+    p200.take(standards['A' + str(i)], 20).to(
+        standards['A' + str(i + 1)]).replace_tip()
+# Don't transfer further. Only Mix.
+p200.take(standards['A12'], 100).mix(3)
+```
