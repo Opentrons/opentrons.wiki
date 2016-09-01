@@ -79,20 +79,20 @@ p200.take(standards['A12'], 100).mix(3)
 ### Full example
 
 ```python
-import labware
+from opentrons_sdk import containers, labware
 
-plate_7 = labware.96_pcr_flat('E3')
-trash = labware.trough_12row('B2')
-tube_rack = labware.tube_rack_2ml('C1')
-trough = labware.trough_12row('C3')
-plate_5 = labware.96_pcr_flat('E1')
-p200_rack = labware.tiprack_200ul('B1')
-plate_1 = labware.96_pcr_flat('C2')
-p200_rack2 = labware.tiprack_200ul('A3')
-p1000_rack = labware.tiprack_1000ul('A1')
-p1000_rack_2 = labware.tiprack_1000ul('A2')
-plate_4 = labware.96_pcr_flat('D3')
-plate_2 = labware.96_pcr_flat('D1')
+plate_7 = containers.96_pcr_flat('E3')
+trash = containers.trough_12row('B2')
+tube_rack = containers.tube_rack_2ml('C1')
+trough = containers.trough_12row('C3')
+plate_5 = containers.96_pcr_flat('E1')
+p200_rack = containers.tiprack_200ul('B1')
+plate_1 = containers.96_pcr_flat('C2')
+p200_rack2 = containers.tiprack_200ul('A3')
+p1000_rack = containers.tiprack_1000ul('A1')
+p1000_rack_2 = containers.tiprack_1000ul('A2')
+plate_4 = containers.96_pcr_flat('D3')
+plate_2 = containers.96_pcr_flat('D1')
 plate_3 = labware.96_pcr_flat('D2')
 plate_6 = labware.96_pcr_flat('E2')
 
