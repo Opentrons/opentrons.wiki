@@ -1,5 +1,5 @@
 ```python
-###Flavor 1
+#Flavor 1
 
 protocol.transfer('C2:A2', 'D4:A2', ul=180, tool='p200')
 
@@ -19,8 +19,9 @@ start_config = {
     }
 
 protocol.transfer('C2:A1', 'D4:A2', ul=180, tool='p200', start_config=start_config, end_config=end_config)
-___
-Flavor 2
+
+
+#Flavor 2
 
 p200.aspirate(ul=100, 'A1:B2').dispense('A1:B3')
 
