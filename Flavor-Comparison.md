@@ -29,4 +29,4 @@ p200.aspirate('A1:B2').dispense([('A1:B3', 35), ('A2:B4', 60)])
 
 p200.speed(200)
 p200.aspirate(ul=100, 'A1:B2').delay(2).touch_tip()
-p200.dispense('A1:B3').blowout()```
+p200.dispense('A1:B3').blowout()
